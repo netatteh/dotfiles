@@ -108,6 +108,7 @@ source $ZSH/oh-my-zsh.sh
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 alias ssh-hosts="grep \"^Host ([^*]+)$\" $HOME/.ssh/config | sed 's/Host //'"
+alias clearknown='(){ if [[ -n "$1" ]]; then gsed -i "${1}d" ~/.ssh/known_hosts; else echo "No line number given"; fi}'
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
@@ -120,3 +121,9 @@ export PATH=$PATH:$HOME/.rd/bin
 
 # Add go tools to path
 export PATH=$PATH:$HOME/go/bin
+
+# The next line updates PATH for the Google Cloud SDK.
+if [ -f '/Users/atte/google-cloud-sdk/path.zsh.inc' ]; then . '/Users/atte/google-cloud-sdk/path.zsh.inc'; fi
+
+# The next line enables shell command completion for gcloud.
+if [ -f '/Users/atte/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/atte/google-cloud-sdk/completion.zsh.inc'; fi

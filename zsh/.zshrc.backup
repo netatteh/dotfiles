@@ -120,9 +120,3 @@ export PATH=$PATH:$HOME/.rd/bin
 
 # Add go tools to path
 export PATH=$PATH:$HOME/go/bin
-
-# Preview markdown
-function md() {
-  pandoc $1 > /tmp/$1.html
-  open /tmp/$1.html
-}
